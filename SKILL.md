@@ -27,7 +27,7 @@ Apply this skill automatically when the task involves:
 - finding duplicated fields, inconsistent names, divergent lifecycles, or one-off implementations;
 - reviewing whether a new feature belongs in a common model, capability, extension, or separate entity.
 
-Do not apply it to unrelated one-off implementation details unless they establish a pattern likely to be repeated.
+Do not apply it to unrelated one-off implementation details unless they establish a pattern likely to be repeated. For design or audit requests, report findings without editing files. For implementation requests, change only the affected family and layers. If the work requires a breaking contract change, destructive data migration, or a wider rollout than requested, describe the impact and get approval before proceeding.
 
 ## Definitions
 
@@ -117,9 +117,9 @@ For example, if all widgets may optionally control sales, do not add unrelated f
 }
 ```
 
-Use the same capability name, state semantics, validation, permission checks, API representation, UI controls, persistence strategy, and tests for every widget that supports it. A widget may declare `supported: false` or omit an optional capability according to the contract; it must not invent `canSell`, `salesEnabled`, or a private table with unrelated semantics for the same concept.
+Decide scope from the product requirements, not from the first implementation you find. If sales control is required for the widget family, every widget must support both operations through the same contract; a missing implementation is a conformance gap. If it is category-specific, define which categories require it. If it is genuinely optional, choose one canonical representation for unsupported instances (explicit `supported: false` or absence) and use it consistently. Do not silently downgrade a family requirement to optional or expand an existing product feature to unrelated entities without authorization.
 
-Capabilities describe structure and availability. They do not automatically require every entity to implement the underlying business feature. Keep product-specific behavior behind the capability's defined contract.
+Use the same capability name, state semantics, validation, permission checks, API mapping, UI control pattern, and tests across supporting widgets. `supported` describes whether the instance implements the capability; `enabled` is its current setting, not a permission grant. Derive operations from the capability contract where practical. Do not introduce aliases such as `canSell` or parallel storage with conflicting semantics. Keep widget-specific behavior behind the shared contract.
 
 ### 5. Synchronize all representations
 
