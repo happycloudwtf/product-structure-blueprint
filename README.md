@@ -73,7 +73,7 @@ Use Product Structure Blueprint to add this widget using the canonical structure
 - [`codebase-blueprint`](https://github.com/happycloudwtf/codebase-blueprint) defines **where project code and resources live**.
 - `product-structure-blueprint` defines **how repeated application concepts are modeled consistently**.
 
-Use both for substantial new projects or cross-layer features.
+Use both for substantial new projects or cross-layer features. See the [Blueprint Skills catalog](https://github.com/happycloudwtf/codebase-blueprint/blob/main/BLUEPRINTS.md) for specialists in API contracts, storage, workflows, and other concerns.
 
 ## Design principles
 
